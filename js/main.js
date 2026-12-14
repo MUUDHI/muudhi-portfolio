@@ -105,8 +105,8 @@
       <div class="icon-tile">${icon(group.icon, 24)}</div>
       <h3 class="skill-title" id="skill-${esc(group.id)}">${esc(group.category)}</h3>
       <ul class="skill-list">${group.items
-        .map((i) => `<li class="skill-item"><span>${esc(i.name)}</span><span class="skill-level">${esc(i.level)}</span></li>`)
-        .join('')}</ul>
+      .map((i) => `<li class="skill-item"><span>${esc(i.name)}</span><span class="skill-level">${esc(i.level)}</span></li>`)
+      .join('')}</ul>
     </article>`;
 
   const renderSkills = () =>
@@ -385,6 +385,38 @@
   };
 
   /* ------------------------------------------------------------------ *
+   * Progressive scroll reveal (cards & sections animate gently in)
+   * ------------------------------------------------------------------ */
+  const initScrollReveal = () => {
+    const targets = $$('.section-header, .project-card, .about-card, .skill-card, .timeline-item, .cert-card, .cv-card, .contact-panel');
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    document.documentElement.classList.add('reveal-ready');
+    targets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(idx % 3) * 65}ms`;
+    });
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    targets.forEach((el) => observer.observe(el));
+  };
+
+  /* ------------------------------------------------------------------ *
    * Boot
    * ------------------------------------------------------------------ */
   const init = () => {
@@ -399,6 +431,7 @@
 
     initDrawer();
     initScrollSpy();
+    initScrollReveal();
     initCvDialog();
     initContactForm();
 

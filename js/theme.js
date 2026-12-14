@@ -23,7 +23,7 @@
   const syncChrome = (theme) => {
     // Keep the browser UI colour in step with the page.
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F5F0' : '#0B1220');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F8FF' : '#040816');
 
     const button = document.getElementById('themeToggleBtn');
     if (button) {
