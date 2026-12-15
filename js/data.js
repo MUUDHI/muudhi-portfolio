@@ -154,16 +154,16 @@ const certificatesData = [
     id: "cert-english",
     category: "English",
     name: "English Language Certificate",
-    issuer: "[Issuing Institution / Academy]", // e.g. Murtazim Academy or Language Institute
-    date: "[Date / Year]",                    // e.g. 2024
+    issuer: "ELI  at  SNU ", // e.g. Murtazim Academy or Language Institute
+    date: "2024 - 2026",                    // e.g. 2024
     credentialUrl: ""                         // Optional verification URL
   },
   {
     id: "cert-meta-frontend",
     category: "Web Development",
-    name: "Meta Front-End Developer Professional Certificate",
-    issuer: "Meta / Coursera",                // Replace or confirm issuer
-    date: "[Date / Year]",                    // e.g. 2025 / In Progress
+    name: "Meta Front-End Developer",
+    issuer: "Coursera",                // Replace or confirm issuer
+    date: "2027 - In Progress",                    // e.g. 2025 / In Progress
     credentialUrl: ""                         // Optional verification URL
   },
   {
@@ -171,15 +171,15 @@ const certificatesData = [
     category: "Web Development",
     name: "Responsive Web Design",
     issuer: "freeCodeCamp",
-    date: "[Date / Year]",                    // e.g. 2024
+    date: "2027 - in Progress",                    // e.g. 2024
     credentialUrl: ""                         // Optional verification URL
   },
   {
     id: "cert-google-python",
     category: "Programming",
-    name: "Google IT Automation with Python Professional Certificate",
-    issuer: "Google / Coursera",              // Replace or confirm issuer
-    date: "[Date / Year]",                    // e.g. 2025 / In Progress
+    name: "Google IT Automation with Python",
+    issuer: "Google",              // Replace or confirm issuer
+    date: "2027 - in Progress",                    // e.g. 2025 / In Progress
     credentialUrl: ""                         // Optional verification URL
   }
 ];
